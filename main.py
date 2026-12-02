@@ -12,9 +12,13 @@ RECIPE = "THE MIDNIGHT TOAST: Tahini Chocolate Halva. One thick slice of white b
 
 def main():
     assert 1 <= len(RECIPE) <= 600, f"entry length {len(RECIPE)} out of range"
+    assert RECIPE == RECIPE.strip(), "entry must not start or end with whitespace"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RECIPE)
+    # Read back and confirm the file holds exactly the recipe, byte for byte.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        assert f.read() == RECIPE, "entry.txt does not match the recipe"
 
 
 if __name__ == "__main__":
